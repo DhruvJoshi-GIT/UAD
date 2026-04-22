@@ -30,30 +30,14 @@ The root issue is threefold:
 UAD wraps three verbs into one product surface — **Measure**, **Flag**, **Fix** —
 matching the objective's exact language.
 
-| Verb | What the user sees | Under the hood |
-|---|---|---|
-| **Measure** | Overall fairness score, group-by-group approval rates, parity and disparate-impact metrics | Demographic parity gap, disparate impact ratio, FNR difference, calibration gap |
-| **Flag** | Issue list with plain-language explanations and severity badges | Rules engine maps metric thresholds to human-readable warnings |
-| **Fix** | Action cards with one-click apply + re-audit | Recommendation engine maps issue types to concrete mitigations (rebalance, threshold shift, proxy review, human review) |
-
-The final audit summary is stakeholder-ready: before/after numbers, top risks, top fixes
-applied, export buttons.
-
-## Screens
-
-The UI is eight screens, each intentionally small so it maps 1:1 to a Google Stitch
-prompt when the design is reconstructed in Stitch.
-
-| Route | Purpose |
+| Verb | What it does |
 |---|---|
-| `/` | Landing — pitch, CTAs, "how it works" |
-| `/start` | Choose upload vs demo dataset |
-| `/upload` | Drag-drop CSV + optional model file |
-| `/mapping` | Tell UAD which column plays which role |
-| `/dashboard` | Measure / Flag / Fix tabs with metrics and issues |
-| `/issues/:id` | Drill into a single flagged issue |
-| `/recommendations` | Action cards per issue |
-| `/summary` | Before/after audit summary + export |
+| **Measure** | Computes fairness metrics across protected groups — demographic parity gap, disparate impact ratio, FNR difference, calibration gap |
+| **Flag** | Surfaces disparities with plain-language explanations and severity badges |
+| **Fix** | Maps each issue to a concrete, one-click mitigation (rebalance, threshold shift, proxy review, human review) and re-audits to show the delta |
+
+The final audit output is stakeholder-ready: before/after numbers, top risks, top fixes
+applied, export buttons.
 
 ## Tech stack
 
@@ -101,51 +85,3 @@ flowchart LR
     classDef dim fill:#f5f5f5,stroke:#bbb,color:#777,stroke-dasharray:4 3
     class Future,stitch,antigravity,firebase,storage,engine,deploy dim
 ```
-
-**In scope for this repo (UI only):** React + Vite + TypeScript + Tailwind + React Router, plus mock data. Backend, real metric computation, and deployment are out of scope.
-
-## Getting started
-
-```bash
-npm install
-npm run dev
-# open http://localhost:5173/
-```
-
-## Project layout
-
-```
-UAD/
-├── index.html
-├── package.json
-├── tailwind.config.js
-├── postcss.config.js
-├── tsconfig.json
-├── vite.config.ts
-├── README.md
-└── src/
-    ├── main.tsx              # router + root render
-    ├── App.tsx               # route table
-    ├── index.css             # tailwind directives
-    ├── mockData.ts           # all mock metrics, issues, groups, columns
-    ├── components/
-    │   ├── Layout.tsx        # header + footer shell
-    │   ├── MetricCard.tsx
-    │   ├── GroupComparison.tsx
-    │   ├── IssueBadge.tsx
-    │   └── ActionCard.tsx
-    └── pages/
-        ├── Landing.tsx
-        ├── Start.tsx
-        ├── Upload.tsx
-        ├── Mapping.tsx
-        ├── Dashboard.tsx
-        ├── IssueDetails.tsx
-        ├── Recommendations.tsx
-        └── Summary.tsx
-```
-
-## Status
-
-UI-only reference implementation. No backend wired. Next step is to reconstruct each
-screen in Google Stitch using the components in `src/` as a visual spec.
